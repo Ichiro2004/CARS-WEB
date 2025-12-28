@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELOCE STUDIO | Luxury Car Photography</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF2E00;
+            --primary-dark: #D40000;
+            --primary-light: #FF5C33;
+            --secondary: #00D4FF;
+            --accent: #FFD700;
+            --dark: #0A0A0A;
+            --dark-light: #1A1A1A;
+            --gray: #8A8A8A;
+            --light: #F5F5F5;
+            --glass: rgba(255, 255, 255, 0.05);
+            --shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            --radius: 8px;
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--dark-light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 46, 0, 0.2);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            padding: 0.8rem 1.8rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 46, 0, 0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+            position: relative;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--light), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* Camera Settings Display */
+        .camera-settings {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .camera-settings::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .setting-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .setting-value {
+            font-family: 'Orbitron', monospace;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Studio Features Grid */
+        .studio-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 46, 0, 0.1), transparent);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 46, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            background: var(--primary);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Car Slider */
+        .car-slider-container {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50%;
+            height: 70vh;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .car-slider {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slider-track {
+            display: flex;
+            height: 100%;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .car-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.8));
+            animation: carFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes carFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(0.5deg); }
+        }
+
+        .car-info {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--primary);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 1s forwards;
+        }
+
+        .car-brand {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .car-model {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .car-specs {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Slider Controls */
+        .slider-controls {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 10;
+        }
+
+        .slider-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(255, 46, 0, 0.3);
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.8rem;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .dot::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .dot.active::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .dot:hover {
+            transform: scale(1.3);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 8rem 5%;
+            background: linear-gradient(to bottom, var(--dark), var(--dark-light));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.03"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="1" fill="%23FFFFFF"/></svg>');
+            background-size: 100px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 0;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .service-card:hover::before {
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2);
+            color: var(--secondary);
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-desc {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .service-features li i {
+            color: var(--primary);
+            font-size: 0.8rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 8rem 5%;
+            position: relative;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            height: 300px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 5%;
+            background: var(--dark-light);
+            position: relative;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            margin-bottom: 3rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--glass);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .contact-detail:hover {
+            transform: translateX(10px);
+            border-left: 3px solid var(--primary);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 46, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .contact-form {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            color: var(--light);
+            font-family: 'Exo 2', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 46, 0, 0.05);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 46, 0, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--glass);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .car-slider-container {
+                width: 45%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 5%;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                flex-direction: column;
+                padding-top: 100px;
+                text-align: center;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+                margin-bottom: 3rem;
+            }
+            
+            .car-slider-container {
+                position: relative;
+                width: 100%;
+                height: 50vh;
+                top: 0;
+                right: 0;
+                transform: none;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .service-card,
+            .feature-card {
+                padding: 1.5rem;
+            }
+            
+            .nav-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.7rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Car Brand Badges */
+        .car-badge {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: fadeIn 0.8s ease-out 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .badge-lamborghini {
+            border: 1px solid #FF2E00;
+            color: #FF2E00;
+        }
+
+        .badge-mclaren {
+            border: 1px solid #FFD700;
+            color: #FFD700;
+        }
+
+        .badge-aurelio {
+            border: 1px solid #00D4FF;
+            color: #00D4FF;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+        <div style="font-family: 'Orbitron', sans-serif; color: var(--primary); margin-top: 1rem;">LOADING VELOCE STUDIO</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-camera-retro logo-icon"></i>
+            VELOCE STUDIO
+        </div>
+        
+        <div class="nav-links" id="navLinks">
+            <a href="#home">HOME</a>
+            <a href="#services">SERVICES</a>
+            <a href="#gallery">GALLERY</a>
+            <a href="#contact">CONTACT</a>
+            <a href="#booking">BOOKING</a>
+        </div>
+        
+        <div class="nav-actions">
+            <button class="nav-btn" onclick="openBooking()">
+                <i class="fas fa-calendar-alt"></i> BOOK SHOOT
+            </button>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">PRECISION CAR'S</h1>
+            <p class="hero-subtitle">
+                Capturing the essence of luxury automotive engineering through cinematic photography. 
+                Specializing in Lamborghini, McLaren, and exclusive hypercars.
+            </p>
+            
+            <!-- Camera Settings Display -->
+            <div class="camera-settings">
+                <div class="setting-row">
+                    <span class="setting-label">CAMERA SETTINGS</span>
+                    <span class="setting-value">24</span>
+                </div>
+                <div class="setting-row">
+                    <span class="setting-label">CINEMA STUDIO IMAGE</span>
+                    <span class="setting-value">ULTRA HD</span>
+                </div>
+                <div class="setting-row">
+                    <span class="setting-label">ONE CLICK MULTISHOT</span>
+                    <span class="setting-value">ENABLED</span>
+                </div>
+                <div class="setting-row">
+                    <span class="setting-label">CINEMA STUDIO VIDEO</span>
+                    <span class="setting-value">4K/60FPS</span>
+                </div>
+            </div>
+            
+            <!-- Studio Features -->
+            <div class="studio-features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3 class="feature-title">360° SHOOT</h3>
+                    <p class="feature-desc">Complete vehicle coverage with automated turntable system</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="feature-title">CINEMATIC VIDEO</h3>
+                    <p class="feature-desc">Professional 4K video production with motion control</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Car Slider -->
+        <div class="car-slider-container">
+            <div class="car-slider">
+                <!-- Car Badge -->
+                <div class="car-badge badge-lamborghini" id="carBadge">
+                    <i class="fas fa-bolt"></i> LAMBORGHINI
+                </div>
+                
+                <!-- Slider Track -->
+                <div class="slider-track" id="sliderTrack">
+                    <!-- Slides will be dynamically added here -->
+                </div>
+                
+                <!-- Car Info -->
+                <div class="car-info" id="carInfo">
+                    <div class="car-brand">LAMBORGHINI</div>
+                    <div class="car-model">AVENTADOR SVJ</div>
+                    <div class="car-specs">6.5L V12 • 770HP • 0-60: 2.8s</div>
+                </div>
+                
+                <!-- Slider Controls -->
+                <div class="slider-controls">
+                    <button class="slider-btn" onclick="prevSlide()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-btn" onclick="nextSlide()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Slider Dots -->
+                <div class="slider-dots" id="sliderDots">
+                    <!-- Dots will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2 class="section-title">STUDIO SERVICES</h2>
+            <p class="section-subtitle">Professional automotive photography and videography services for luxury and performance vehicles</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-camera-retro"></i>
+                </div>
+                <h3 class="service-title">STUDIO PHOTOSHOOT</h3>
+                <p class="service-desc">Professional studio lighting and backdrop for premium car photography with 360° coverage.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Multiple lighting setups</li>
+                    <li><i class="fas fa-check"></i> High-resolution images</li>
+                    <li><i class="fas fa-check"></i> 24-hour turnaround</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-film"></i>
+                </div>
+                <h3 class="service-title">CINEMATIC VIDEO</h3>
+                <p class="service-desc">4K cinematic video production with motion control and professional sound design.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Motion control rig</li>
+                    <li><i class="fas fa-check"></i> 4K/60fps recording</li>
+                    <li><i class="fas fa-check"></i> Professional grading</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <h3 class="service-title">LOCATION SHOOT</h3>
+                <p class="service-desc">On-location photography at premium venues and scenic routes for dynamic automotive shots.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Multiple locations</li>
+                    <li><i class="fas fa-check"></i> Golden hour shooting</li>
+                    <li><i class="fas fa-check"></i> Drone footage included</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="section-header">
+            <h2 class="section-title">PORTFOLIO</h2>
+            <p class="section-subtitle">A showcase of our premium automotive photography work</p>
+        </div>
+        
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Gallery items will be dynamically added here -->
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>BOOK YOUR SHOOT</h3>
+                <p style="color: var(--gray); margin-bottom: 2rem;">Contact us to schedule your premium automotive photography session</p>
+                
+                <div class="contact-details">
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>STUDIO LOCATION</h4>
+                            <p style="color: var(--gray);">123 Automotive Blvd, Los Angeles, CA</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>CONTACT PHONE</h4>
+                            <p style="color: var(--gray);">+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>EMAIL ADDRESS</h4>
+                            <p style="color: var(--gray);">bookings@velocestudio.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <form id="bookingForm" onsubmit="submitBooking(event)">
+                    <div class="form-group">
+                        <label for="name">FULL NAME</label>
+                        <input type="text" id="name" required placeholder="Enter your name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">EMAIL ADDRESS</label>
+                        <input type="email" id="email" required placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="car">VEHICLE TYPE</label>
+                        <select id="car" required>
+                            <option value="">Select your vehicle</option>
+                            <option value="lamborghini">Lamborghini</option>
+                            <option value="mclaren">McLaren</option>
+                            <option value="aurelio">Aurelio</option>
+                            <option value="other">Other Luxury Vehicle</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">ADDITIONAL DETAILS</label>
+                        <textarea id="message" rows="4" placeholder="Tell us about your vehicle and specific requirements"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> SUBMIT BOOKING REQUEST
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>VELOCE STUDIO</h4>
+                <p style="color: var(--gray); margin-bottom: 1.5rem;">Premium automotive photography and videography studio specializing in luxury and performance vehicles.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-vimeo-v"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4>QUICK LINKS</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#gallery">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>SERVICES</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Studio Photoshoot</a></li>
+                    <li><a href="#">Cinematic Video</a></li>
+                    <li><a href="#">Location Shoot</a></li>
+                    <li><a href="#">360° Virtual Tour</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>BUSINESS HOURS</h4>
+                <ul class="footer-links">
+                    <li><span style="color: var(--gray);">Mon - Fri: 9AM - 7PM</span></li>
+                    <li><span style="color: var(--gray);">Saturday: 10AM - 5PM</span></li>
+                    <li><span style="color: var(--gray);">Sunday: Appointment Only</span></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2023 VELOCE STUDIO. All rights reserved. | Premium Automotive Photography
+        </div>
+    </footer>
+
+    <script>
+        // Car Data with 5 images each
+        const cars = [
+            {
+                brand: "LAMBORGHINI",
+                model: "AVENTADOR S,SV,SVJ",
+                specs: "6.5L V12 • 770HP • 0-60: 2.8s",
+                images: [
+                    "https://eminencesupercarhire.co.uk/wp-content/uploads/2024/01/KB8_8213__2_-removebg-preview.png",
+                    "https://cdn.pixabay.com/photo/2021/08/31/19/37/lamborghini-aventador-6589974_640.png",
+                    "https://cdn.pixabay.com/photo/2021/08/31/19/15/car-6589920_640.png",
+                    "https://www.transparentpng.com/download/lamborghini-aventador/91ffm9-red-lamborghini-aventador-photos.png",
+                    "https://www.pngmart.com/files/16/Red-Lamborghini-Aventador-PNG-Clipart.png"
+                ],
+                badgeClass: "badge-lamborghini"
+            },
+            {
+                brand: "MCLAREN",
+                model: "720S SPIDER",
+                specs: "4.0L V8 • 720HP • 0-60: 2.9s",
+                images: [
+                    "https://www.nicepng.com/png/full/551-5519587_54-replies-71-retweets-702-likes-orange-mclaren.png",
+                    "https://www.pngkey.com/png/full/878-8783542_memphis-red-2019-mclaren-720s-spider.png",
+                    "https://www.pngmart.com/files/22/McLaren-600LT-Spider-PNG-Pic.png",
+                    "https://pngimg.com/d/Mclaren_PNG12.png",
+                    "https://www.real-luxury.com/media/tz_portfolio_plus/article/cache/noleggio-mclaren-720s-53-1_xl.png"
+                ],
+                badgeClass: "badge-mclaren"
+            },
+            {
+                brand: "BUGATTI",
+                model: "MODELS",
+                specs: "Hybrid V8 • 950HP • 0-60: 2.5s",
+                images: [
+                    "https://pngimg.com/d/bugatti_PNG99574.png",
+                    "https://www.freeiconspng.com/uploads/bugatti-car-png-transparent-4.png",
+                    "https://png.pngtree.com/png-vector/20240921/ourmid/pngtree-super-car-bugatti-dual-color-tone-png-image_13875753.png",
+                    "https://www.pngplay.com/wp-content/uploads/13/Bugatti-Veyron-Background-PNG-Image.png",
+                    "https://png.pngtree.com/png-vector/20240506/ourmid/pngtree-wallpaper-of-a-bugatti-chiron-showcasing-its-elegant-design-and-powerful-png-image_12376981.png"
+                ],
+                badgeClass: "badge-aurelio"
+            }
+        ];
+
+        // Gallery Images
+        const galleryImages = [
+            "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1507136566006-cfc505b114fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+        ];
+
+        // DOM Elements
+        const loading = document.getElementById('loading');
+        const sliderTrack = document.getElementById('sliderTrack');
+        const sliderDots = document.getElementById('sliderDots');
+        const carInfo = document.getElementById('carInfo');
+        const carBadge = document.getElementById('carBadge');
+        const galleryGrid = document.getElementById('galleryGrid');
+        const navLinks = document.getElementById('navLinks');
+
+        // State Variables
+        let currentCarIndex = 0;
+        let currentImageIndex = 0;
+        let autoSlideInterval;
+        let totalSlides = cars.length * 5; // 5 images per car
+
+        // Initialize the website
+        function initWebsite() {
+            // Hide loading screen after 2 seconds
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                startAutoSlide();
+            }, 2000);
+
+            // Initialize car slider
+            initializeCarSlider();
+            
+            // Initialize gallery
+            initializeGallery();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Set up camera settings animation
+            animateCameraSettings();
+        }
+
+        // Initialize car slider with all images
+        function initializeCarSlider() {
+            // Clear existing content
+            sliderTrack.innerHTML = '';
+            sliderDots.innerHTML = '';
+            
+            // Create slides for all car images
+            cars.forEach((car, carIndex) => {
+                car.images.forEach((image, imageIndex) => {
+                    // Create slide
+                    const slide = document.createElement('div');
+                    slide.className = 'slide';
+                    slide.dataset.carIndex = carIndex;
+                    slide.dataset.imageIndex = imageIndex;
+                    
+                    const img = document.createElement('img');
+                    img.src = image;
+                    img.alt = `${car.brand} ${car.model}`;
+                    img.className = 'car-image';
+                    
+                    slide.appendChild(img);
+                    sliderTrack.appendChild(slide);
+                    
+                    // Create dot
+                    const dot = document.createElement('div');
+                    dot.className = 'dot';
+                    dot.dataset.index = (carIndex * 5) + imageIndex;
+                    dot.onclick = () => goToSlide((carIndex * 5) + imageIndex);
+                    sliderDots.appendChild(dot);
+                });
+            });
+            
+            // Set first slide as active
+            updateActiveSlide(0);
+            
+            // Initialize car info
+            updateCarInfo(0);
+        }
+
+        // Update active slide
+        function updateActiveSlide(slideIndex) {
+            // Update slider position
+            sliderTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
+            
+            // Update dots
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                if (index === slideIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            
+            // Update car info if needed
+            const carIndex = Math.floor(slideIndex / 5);
+            if (carIndex !== currentCarIndex) {
+                currentCarIndex = carIndex;
+                updateCarInfo(slideIndex);
+            }
+            
+            currentImageIndex = slideIndex;
+        }
+
+        // Update car info display
+        function updateCarInfo(slideIndex) {
+            const carIndex = Math.floor(slideIndex / 5);
+            const car = cars[carIndex];
+            const imageIndex = slideIndex % 5;
+            
+            // Update car info
+            carInfo.querySelector('.car-brand').textContent = car.brand;
+            carInfo.querySelector('.car-model').textContent = car.model;
+            carInfo.querySelector('.car-specs').textContent = car.specs;
+            
+            // Update badge
+            carBadge.className = `car-badge ${car.badgeClass}`;
+            carBadge.innerHTML = `<i class="fas fa-bolt"></i> ${car.brand}`;
+            
+            // Add image counter
+            const imageCounter = document.createElement('div');
+            imageCounter.style.cssText = 'color: var(--gray); font-size: 0.8rem; margin-top: 0.5rem;';
+            imageCounter.textContent = `Image ${imageIndex + 1}/5`;
+            
+            // Remove existing counter
+            const existingCounter = carInfo.querySelector('.image-counter');
+            if (existingCounter) existingCounter.remove();
+            
+            imageCounter.className = 'image-counter';
+            carInfo.appendChild(imageCounter);
+        }
+
+        // Navigation functions
+        function nextSlide() {
+            const nextIndex = (currentImageIndex + 1) % totalSlides;
+            updateActiveSlide(nextIndex);
+            resetAutoSlide();
+        }
+
+        function prevSlide() {
+            const prevIndex = (currentImageIndex - 1 + totalSlides) % totalSlides;
+            updateActiveSlide(prevIndex);
+            resetAutoSlide();
+        }
+
+        function goToSlide(index) {
+            updateActiveSlide(index);
+            resetAutoSlide();
+        }
+
+        // Auto slide functionality
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(() => {
+                nextSlide();
+            }, 4000); // Change slide every 4 seconds
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            startAutoSlide();
+        }
+
+        // Initialize gallery
+        function initializeGallery() {
+            galleryGrid.innerHTML = '';
+            
+            galleryImages.forEach((image, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.onclick = () => openLightbox(image);
+                
+                const img = document.createElement('img');
+                img.src = image;
+                img.alt = `Car Photography ${index + 1}`;
+                img.loading = 'lazy';
+                
+                const overlay = document.createElement('div');
+                overlay.className = 'gallery-overlay';
+                overlay.innerHTML = `<h4 style="margin-bottom: 0.5rem;">CAR PHOTOGRAPHY</h4><p style="color: var(--gray); font-size: 0.9rem;">Premium studio shot</p>`;
+                
+                galleryItem.appendChild(img);
+                galleryItem.appendChild(overlay);
+                galleryGrid.appendChild(galleryItem);
+            });
+        }
+
+        // Animate camera settings
+        function animateCameraSettings() {
+            const settings = document.querySelectorAll('.setting-value');
+            let currentSetting = 0;
+            
+            setInterval(() => {
+                settings.forEach(setting => {
+                    setting.style.opacity = '0.5';
+                    setting.style.transform = 'scale(0.95)';
+                });
+                
+                setTimeout(() => {
+                    settings[currentSetting].style.opacity = '1';
+                    settings[currentSetting].style.transform = 'scale(1.05)';
+                    
+                    currentSetting = (currentSetting + 1) % settings.length;
+                }, 100);
+            }, 3000);
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                switch(e.key) {
+                    case 'ArrowLeft':
+                        prevSlide();
+                        break;
+                    case 'ArrowRight':
+                        nextSlide();
+                        break;
+                    case 'Escape':
+                        closeLightbox();
+                        break;
+                    case ' ':
+                        e.preventDefault();
+                        toggleAutoSlide();
+                        break;
+                }
+            });
+            
+            // Touch/swipe for mobile
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            sliderTrack.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+            
+            sliderTrack.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+            
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                
+                if (touchStartX - touchEndX > swipeThreshold) {
+                    // Swipe left - next slide
+                    nextSlide();
+                } else if (touchEndX - touchStartX > swipeThreshold) {
+                    // Swipe right - previous slide
+                    prevSlide();
+                }
+            }
+        }
+
+        // Toggle auto slide
+        function toggleAutoSlide() {
+            if (autoSlideInterval) {
+                clearInterval(autoSlideInterval);
+                autoSlideInterval = null;
+                showNotification('Auto-slide paused');
+            } else {
+                startAutoSlide();
+                showNotification('Auto-slide resumed');
+            }
+        }
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.backgroundColor = 'rgba(10, 10, 10, 0.98)';
+                navLinks.style.padding = '2rem';
+                navLinks.style.backdropFilter = 'blur(20px)';
+                navLinks.style.borderTop = '1px solid rgba(255, 46, 0, 0.2)';
+            }
+        }
+
+        // Lightbox functionality
+        function openLightbox(imageSrc) {
+            // Create lightbox
+            const lightbox = document.createElement('div');
+            lightbox.id = 'lightbox';
+            lightbox.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 2000;
+                backdrop-filter: blur(10px);
+                animation: fadeIn 0.3s ease-out;
+            `;
+            
+            const img = document.createElement('img');
+            img.src = imageSrc;
+            img.style.cssText = `
+                max-width: 90%;
+                max-height: 90%;
+                object-fit: contain;
+                border-radius: 8px;
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            `;
+            
+            const closeBtn = document.createElement('button');
+            closeBtn.innerHTML = '<i class="fas fa-times"></i>';
+            closeBtn.style.cssText = `
+                position: absolute;
+                top: 2rem;
+                right: 2rem;
+                background: var(--primary);
+                color: white;
+                border: none;
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                font-size: 1.5rem;
+                cursor: pointer;
+                transition: var(--transition);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            `;
+            closeBtn.onclick = closeLightbox;
+            closeBtn.onmouseenter = () => closeBtn.style.transform = 'rotate(90deg)';
+            closeBtn.onmouseleave = () => closeBtn.style.transform = 'rotate(0deg)';
+            
+            lightbox.appendChild(img);
+            lightbox.appendChild(closeBtn);
+            lightbox.onclick = (e) => {
+                if (e.target === lightbox) closeLightbox();
+            };
+            
+            document.body.appendChild(lightbox);
+            
+            // Add key listener for lightbox
+            document.addEventListener('keydown', handleLightboxKey);
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox) {
+                lightbox.remove();
+                document.removeEventListener('keydown', handleLightboxKey);
+            }
+        }
+
+        function handleLightboxKey(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        }
+
+        // Booking form submission
+        function submitBooking(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message
+            showNotification('Booking request submitted successfully! We will contact you within 24 hours.');
+            
+            // Reset form
+            form.reset();
+            
+            // In a real application, you would send this data to a server
+            console.log('Booking submitted:', data);
+        }
+
+        function openBooking() {
+            const contactSection = document.getElementById('contact');
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Notification system
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 2rem;
+                left: 50%;
+                transform: translateX(-50%) translateY(100px);
+                background: var(--dark-light);
+                color: var(--light);
+                padding: 1rem 2rem;
+                border-radius: var(--radius);
+                border-left: 4px solid var(--primary);
+                box-shadow: var(--shadow);
+                z-index: 3000;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                backdrop-filter: blur(10px);
+                transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            `;
+            
+            notification.innerHTML = `
+                <i class="fas fa-check-circle" style="color: var(--primary);"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(-50%) translateY(0)';
+            }, 10);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(-50%) translateY(100px)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 500);
+            }, 3000);
+        }
+
+        // Initialize when page loads
+        window.onload = initWebsite;
+
+        // Add console instructions
+        console.log('%cVELOCE STUDIO', 'color: #FF2E00; font-size: 24px; font-weight: bold; font-family: Orbitron, sans-serif;');
+        console.log('%cPremium Automotive Photography', 'color: #00D4FF; font-size: 16px;');
+        console.log('%cKeyboard Controls:', 'color: #FFD700; font-size: 14px;');
+        console.log('- Arrow Keys: Navigate car slides');
+        console.log('- Spacebar: Pause/resume auto-slide');
+        console.log('- ESC: Close lightbox/modals');
+    </script>
+</body>
+</html>
